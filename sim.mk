@@ -12,6 +12,9 @@ sim:
 	@verilator $(OPTS) $(SOURCES) $(INCL) --top-module $(TOP) sim/unit/block0/tb.sv -o tb
 	@./obj_dir/tb
 
+view:
+	@surfer -s waveforms/sim.surf.ron sim.vcd &
+
 simclean:
 	@rm -f *.vcd
 
