@@ -1,0 +1,15 @@
+design -reset
+
+# read design
+read_slang -y ./rtl/block0 rtl/block0/ocm.sv
+
+# Elaborate design
+hierarchy -check -top ocm
+
+# write synth code here
+
+# Print stats
+stat
+
+# Emit finalized pure structural gate-level netlist file
+write_verilog -noattr ./build/syn/netlist_ocm_syn.v
