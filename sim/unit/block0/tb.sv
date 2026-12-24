@@ -90,6 +90,14 @@ module tb;
   logic [31:0] rdata;
 
   initial begin
+    // ---- VCD tracing ----
+    $dumpfile("sim.vcd");
+    $dumpvars(0, tb);  // whole tb hierarchy (tb, axi, dut, ...)
+    // Optionally limit depth / scope:
+    //   $dumpvars(1, tb);       // only tb-level signals
+    //   $dumpvars(0, dut);      // only DUT hierarchy
+    //   $dumpvars(0, tb.axi);   // only interface signals
+
     // init master-side signals
     axi.awaddr = '0;
     axi.awprot = '0;
@@ -171,6 +179,7 @@ module tb;
     if (errors == 0) $display("ALL TESTS PASSED");
     else $display("%0d TEST(S) FAILED", errors);
 
+    $dumpflush;  // ensure VCD is flushed before exit
     $finish;
   end
 
@@ -178,6 +187,7 @@ module tb;
   initial begin
     #500_000;
     $display("TIMEOUT");
+    $dumpflush;
     $finish;
   end
 
